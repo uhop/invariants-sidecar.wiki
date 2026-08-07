@@ -1,0 +1,50 @@
+{
+  "v": 1,
+  "site": {
+    "name": "invariants-sidecar wiki",
+    "urlTemplate": "https://github.com/uhop/invariants-sidecar/wiki/{page}",
+    "fragments": true
+  },
+  "docs": [
+    {
+      "id": 0,
+      "page": "Home",
+      "title": "invariants-sidecar",
+      "heading": "invariants-sidecar",
+      "anchor": "invariants-sidecar",
+      "text": "[![Build status][ci-img]][ci-url] [![NPM version][npm-img]][npm-url] [ci-img]: https://github.com/uhop/invariants-sidecar/actions/workflows/tests.yml/badge.svg [ci-url]: https://github.com/uhop/invariants-sidecar/actions/workflows/tests.yml [npm-img]: https://img.shields.io/npm/v/invariants-sidecar.svg [npm-url]: https://npmjs.org/package/invariants-sidecar invariants-sidecar turns library-declared invariants into verified data: a static-land dictionary completer (derive map, ap, … from a minimal base per the derivation lattice) with a law/consistency property-test generator targeting tape-six-fast-check's t.prop(), and a sidecar-artifact toolchain — a parser that yields inert data, an explicit check compiler, call-site guards via tape-six-invariant, and an apodict oracle bridge. Zero runtime dependencies; claims are verified, never trusted. import {complete, makeLawTests, makeConsistencyTests, runLaws} from 'invariants-sidecar'; const {module: M, derived, consistency} = complete(Maybe); // minimal base in, full module out test('Maybe laws', async t => { await runLaws(t, makeLawTests(M, opts)); await runLaws(t, makeConsistencyTests(Maybe, opts)); });"
+    },
+    {
+      "id": 1,
+      "page": "Home",
+      "title": "invariants-sidecar",
+      "heading": "Search",
+      "anchor": "search",
+      "text": "🔍 Search this wiki — ranked, deep-linked search via wiki-search; install the bookmarklet to search in place. Fallback: GitHub wiki search."
+    },
+    {
+      "id": 2,
+      "page": "Home",
+      "title": "invariants-sidecar",
+      "heading": "Documentation",
+      "anchor": "documentation",
+      "text": "Release notes — detailed per-release change history. See the README for installation, usage, the sidecar format, and the API; llms.txt / llms-full.txt in the package carry the machine-readable reference."
+    },
+    {
+      "id": 3,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "Release notes",
+      "anchor": "release-notes",
+      "text": "Release notes"
+    },
+    {
+      "id": 4,
+      "page": "Release-notes",
+      "title": "Release notes",
+      "heading": "0.0.1 (2026-08-07)",
+      "anchor": "001-2026-08-07",
+      "text": "The initial release — the experiment's static-land core, end to end: Dictionary completer: complete() derives every missing derivable method to fixpoint from the static-land derivation lattice (DERIVATIONS), reports provenance, and lists the consistency obligations of hand-provided derivable methods. Law/consistency property-test generator: LAWS records for Setoid, Semigroup, Monoid, Functor, Applicative, Chain, and Monad; makeLawTests / makeConsistencyTests produce t.prop()-ready tests — consistency checks every applicable derivation path, since the paths that avoid a corrupted method are what refute it; runLaws drives them through tape-six-fast-check. Sidecar parser and check compiler: parseSidecar reads the moonshot §6.5 artifact format into inert data (it never evaluates); compileCheck / compileChecks are the explicit trust step; lawTestsFromSidecar bridges a Laws section to the law suite. The worked binary-search artifact is verified end-to-end against the real published nano-binary-search, including the complexity bound via an instrumented comparator and a deterministic hazard witness. Call-site guards: guardsFromSidecar (subpath invariants-sidecar/guards.js) turns check-bearing pre: claims into tape-six-invariant guards — counted assertions when a tape-six run exercises the call site, the configured absent behavior otherwise. Oracle bridge: oracleInputsFromSidecar / instantiateAxioms / declareFromSidecar emit apodict wire shapes from blessed law: / effects: claims; the oracle is not a dependency — the integration tests load it dynamically (installed package first, fleet sibling second) and skip cleanly without it. A drafted family sidecar for nano-binary-search's ten sibling exports ships in the repo (sidecars/), all claims surviving refutation. Tests run on Node, Bun, and Deno; CI is 3 OS × Node 22/24/26."
+    }
+  ]
+}
