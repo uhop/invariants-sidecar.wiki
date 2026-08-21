@@ -7,7 +7,7 @@
 [npm-img]: https://img.shields.io/npm/v/invariants-sidecar.svg
 [npm-url]: https://npmjs.org/package/invariants-sidecar
 
-`invariants-sidecar` turns library-declared invariants into **verified data**: a static-land **dictionary completer** (derive `map`, `ap`, … from a minimal base per the derivation lattice) with a **law/consistency property-test generator** targeting [tape-six-fast-check](https://github.com/uhop/tape-six-fast-check)'s `t.prop()`, and a **sidecar-artifact toolchain** — a parser that yields inert data, an explicit check compiler, call-site guards via [tape-six-invariant](https://github.com/uhop/tape-six-invariant), and an `apodictum` oracle bridge. Zero runtime dependencies; claims are verified, never trusted.
+`invariants-sidecar` turns library-declared invariants into **verified data**: a static-land **dictionary completer** (derive `map`, `ap`, … from a minimal base per the derivation lattice) with a **law/consistency property-test generator** targeting [tape-six-fast-check](https://github.com/uhop/tape-six-fast-check)'s `t.prop()`, and a **sidecar-artifact toolchain** — discovery for an installed package, a strict frontmatter discriminator, a parser that yields inert data, an explicit check compiler, call-site guards via [tape-six-invariant](https://github.com/uhop/tape-six-invariant), and a `verified: ci`-gated `apodictum` oracle bridge. Zero runtime dependencies; claims are verified, never trusted.
 
 ```js
 import {complete, makeLawTests, makeConsistencyTests, runLaws} from 'invariants-sidecar';
