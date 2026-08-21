@@ -1,5 +1,13 @@
 # Release notes
 
+## 0.2.0 (2026-08-20)
+
+A footgun the first external consumer found within hours of `0.1.0`, fixed additively.
+
+- **`parseSidecar(text).version`** — the format version as a number. `0.1.0` exported `SIDECAR_VERSION` as the number `1` while `readFrontmatter` returned every frontmatter value as a string, so `fm.sidecar === SIDECAR_VERSION` — the comparison the package's own two exports invite — was `false` for every valid sidecar, and a consumer reading it that way saw a valid file as unversioned. Nothing was broken internally (`sidecarProblems` coerces before comparing) and `parse.d.ts` already declared `Record<string, string>` honestly; the defect was the _pair_ of exports, which no single-file check can see. The fix is purely additive: a typed `version` rides on the object `parseSidecar` returns, `readFrontmatter` stays a generic reader that knows nothing about any key's semantics, and the published `frontmatter: Record<string, string>` contract is untouched — so nothing written against `0.1.0` changes meaning. Coercing inside `readFrontmatter` was considered and rejected: a reader that knows one key's semantics is a reader that will eventually be asked to know a second, and the argument for the second is always the first one. Reported by the [nano-binary-search](https://github.com/uhop/nano-binary-search) project.
+- **npm page links**: `repository`, `homepage`, and `bugs` were absent from `package.json` since the first publish, so the npm page had no link back to the source and provenance had nothing to attest against. Added.
+- Internal: the `mutating-predicate` hazard lifted into the bundled `sorted-array family` artifact, which now covers every claim in nano-binary-search's published `INVARIANTS.md`. Tests run on Node, Bun, and Deno; CI is 3 OS × Node 22/24/26.
+
 ## 0.1.0 (2026-08-20)
 
 The §6.6 sidecar format: a file now has to say it is a sidecar, and a consumer can find one without being told where it lives.
